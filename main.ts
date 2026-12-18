@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // CSV rows — header once unchanged, exact duplicate data rows removed
 // keeping first occurrence and order, one trailing empty line ignored.
 const program = `// main.mjs — dedupe CSV rows: header once, first occurrence wins.
+// Rows compare as whole lines, so quoted commas need no parsing.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 // Input id from argv, else the lone .in file in /input.
